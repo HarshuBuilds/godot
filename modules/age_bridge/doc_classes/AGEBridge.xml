@@ -1,0 +1,60 @@
+// AGENTIC_ENGINE_MOD
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AGEBridge" inherits="Object" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Singleton bridge between the Godot editor and the OpenCode daemon.
+	</brief_description>
+	<description>
+		Minimal singleton exposed as [code]Engine.get_singleton("AGEBridge")[/code] in the agentic-dev fork. It marks the build as agentic and provides a bridge for in-editor scripting to request generation. Call [method request_generate] to emit [signal generate_requested], which an editor plugin forwards to the Opencode daemon running alongside the Godot editor.
+		The Agentic Game Engine runs the Opencode daemon alongside the Godot editor; this module exposes [code]Engine.get_singleton("AGEBridge")[/code] for in-editor scripting to call [code]AGEBridge.request_generate("create coin pickup")[/code] which will emit a signal forwarded to the OpenCode agent.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_version" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns the AGE bridge version string. Currently [code]"0.1.0-agentic"[/code].
+			</description>
+		</method>
+		<method name="get_bridge_port" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the local port used to contact the OpenCode daemon.
+			</description>
+		</method>
+		<method name="set_bridge_port">
+			<return type="void" />
+			<param index="0" name="port" type="int" />
+			<description>
+				Sets the bridge port.
+			</description>
+		</method>
+		<method name="is_agentic_build" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns [code]true[/code] when running an agentic build.
+			</description>
+		</method>
+		<method name="request_generate">
+			<return type="void" />
+			<param index="0" name="prompt" type="String" />
+			<description>
+				Emits [signal generate_requested] with [param prompt]; an editor-side forwarder sends it to the OpenCode agent for generation.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="bridge_port" type="int" setter="set_bridge_port" getter="get_bridge_port" default="11434">
+			Bridge port for the OpenCode daemon.
+		</member>
+	</members>
+	<signals>
+		<signal name="generate_requested">
+			<param index="0" name="prompt" type="String" />
+			<description>
+				Emitted when [method request_generate] is called. Forwarded to the OpenCode agent.
+			</description>
+		</signal>
+	</signals>
+</class>
