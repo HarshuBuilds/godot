@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="AGEBridge" inherits="Object" version="4.7">
+	<brief_description>
+		Agentic Game Engine bridge singleton for the modified Godot fork. Exposes version info, agentic build detection, and generate requests from GDScript.
+	</brief_description>
+	<description>
+		Automatically registered by the age_bridge module as an engine singleton. Request generation from the agentic workflow via [code]request_generate(prompt)[/code], which emits the [signal generate_requested] signal.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="get_version" qualifiers="const">
+			<return type="String" />
+			<description>
+				Returns the bridge version string ("0.1.0-agentic").
+			</description>
+		</method>
+		<method name="get_bridge_port" qualifiers="const">
+			<return type="int" />
+			<description>
+				Returns the local WebSocket bridge port (default 9743).
+			</description>
+		</method>
+		<method name="set_bridge_port">
+			<return type="void" />
+			<param index="0" name="port" type="int" />
+			<description>
+				Sets the WebSocket bridge port used by the editor-side forwarder.
+			</description>
+		</method>
+		<method name="is_agentic_build" qualifiers="const">
+			<return type="bool" />
+			<description>
+				Returns true when this Godot build includes the age_bridge module.
+			</description>
+		</method>
+		<method name="request_generate">
+			<return type="void" />
+			<param index="0" name="prompt" type="String" />
+			<description>
+				Emits the [signal generate_requested] signal with the given prompt for the OpenCode agent.
+			</description>
+		</method>
+	</methods>
+	<signals>
+		<signal name="generate_requested">
+			<param index="0" name="prompt" type="String" />
+			<description>
+				Emitted when a prompt is requested from the agentic workflow.
+			</description>
+		</signal>
+	</signals>
+</class>
